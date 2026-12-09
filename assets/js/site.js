@@ -160,9 +160,8 @@
 
     var tl = gsap.timeline({ paused: true, defaults: { ease: EASE } });
     tl.to(nav, { y: 0, opacity: 1, duration: 1.1 }, 0)
-      .to(lines[0], { yPercent: 0, filter: 'blur(0px)', duration: 1.4 }, 0.1)
-      .to(lines[1], { yPercent: 0, filter: 'blur(0px)', duration: 1.4 }, 0.25)
-      .to(pill, { scale: 1, opacity: 1, duration: 1.1, ease: 'back.out(1.7)' }, 0.65)
+      .to(lines, { yPercent: 0, filter: 'blur(0px)', duration: 1.4, stagger: 0.12 }, 0.1)
+      .to(pill, { scale: 1, opacity: 1, duration: 1.1, ease: 'back.out(1.7)' }, 0.55)
       .to(fades, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.08, clearProps: 'filter' }, 0.8)
       .from(scrollBtn, { scale: 0, duration: 0.9, ease: 'back.out(1.7)' }, 1.1)
       .add(function () {
@@ -175,10 +174,11 @@
     // Scroll parallax
     var hero = $('.hero');
     var st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
-    gsap.to('.hero__line--1', { xPercent: -4, yPercent: -30, letterSpacing: '-0.02em', ease: 'none', scrollTrigger: st });
-    gsap.to('.hero__line--2', { xPercent: 4, yPercent: -55, letterSpacing: '-0.02em', ease: 'none', scrollTrigger: st });
-    gsap.to('.hero__right', { y: -140, ease: 'none', scrollTrigger: st });
-    gsap.to('.hero__left', { y: -60, ease: 'none', scrollTrigger: st });
+    // Layered drift: headline lines at slightly different speeds, side copy faster
+    gsap.utils.toArray('.hero__title .hero__line').forEach(function (l, i) {
+      gsap.to(l, { yPercent: -20 - i * 12, ease: 'none', scrollTrigger: st });
+    });
+    gsap.to('.hero__side', { y: -120, ease: 'none', scrollTrigger: st });
     gsap.to('.hero__grid', { opacity: 0.25, scale: 0.96, filter: 'blur(6px)', ease: 'none', scrollTrigger: { trigger: hero, start: 'center top', end: 'bottom top', scrub: 0.6 } });
 
     // Pointer micro-parallax
