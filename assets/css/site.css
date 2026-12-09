@@ -552,11 +552,14 @@ ul, ol { padding: 0; list-style: none; }
 }
 .tv__ch { position: absolute; top: 7%; right: 8%; font-size: clamp(11px, 1.6vw, 16px); }
 .tv__state { position: absolute; top: 7%; left: 8%; font-size: clamp(9px, 1.1vw, 11px); opacity: .75; }
-.tv__title {
-  position: absolute; left: 8%; bottom: 17%; max-width: 60%;
-  font: 600 clamp(14px, 2.4vw, 24px)/1.1 var(--font-display); letter-spacing: -0.01em;
+/* Title + meta stack bottom-up in one block, so a two-line title never runs into the meta */
+.tv__caption {
+  position: absolute; left: 8%; bottom: 10%; max-width: 58%;
+  display: flex; flex-direction: column; gap: .55em;
 }
-.tv__meta { position: absolute; left: 8%; bottom: 10%; font-size: clamp(8px, 1vw, 11px); opacity: .8; }
+.tv__title { font: 600 clamp(14px, 2.4vw, 24px)/1.1 var(--font-display); letter-spacing: -0.01em; }
+.tv__meta { line-height: 1.35; font-size: clamp(8px, 1vw, 11px); opacity: .8; }
+@media (max-width: 520px) { .tv__meta { display: none; } .tv__caption { bottom: 12%; } }
 .tv__visit {
   position: absolute; right: 7%; bottom: 9%; z-index: 7;
   display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px;
@@ -590,6 +593,7 @@ ul, ol { padding: 0; list-style: none; }
   box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.6);
 }
 .tv__controls {
+  position: relative;
   display: flex; gap: clamp(6px, 1vw, 10px);
   padding: 6px; border-radius: 12px;
   background: #121211; box-shadow: inset 0 2px 6px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06);
@@ -602,6 +606,7 @@ ul, ol { padding: 0; list-style: none; }
   color: #E8E8E4;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 0 #090909;
   transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  position: relative;
 }
 .tv-key svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tv-key:hover { transform: scale(1.08); }
@@ -610,12 +615,46 @@ ul, ol { padding: 0; list-style: none; }
 .tv-key[data-tv-play] .i-play { display: none; }
 .tv-key[data-tv-play][aria-pressed="false"] .i-play { display: block; fill: currentColor; stroke: none; }
 .tv-key[data-tv-play][aria-pressed="false"] .i-pause { display: none; }
-.tv-key--power { position: relative; }
 .tv-key--power::after {
   content: ""; position: absolute; top: 4px; right: 4px; width: 4px; height: 4px; border-radius: 50%;
   background: #555; transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
 }
 .tv-key--power[aria-pressed="true"]::after { background: #fff; box-shadow: 0 0 6px #fff; }
+/* First-visit tutorial: pulse on the next key + a callout hanging below it */
+.tv-key.is-coached {
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 0 #090909, 0 0 0 1px rgba(255,255,255,.55), 0 0 22px rgba(255,255,255,.28);
+}
+.tv-key.is-coached::before {
+  content: ""; position: absolute; inset: -5px; border-radius: 12px; pointer-events: none;
+  border: 1.5px solid rgba(255,255,255,.9);
+  animation: coach-pulse 1.6s var(--ease) infinite;
+}
+@keyframes coach-pulse { 0% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
+.tv-coach {
+  position: absolute; top: 100%; left: 0; z-index: 6;
+  display: flex; flex-direction: column; align-items: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0; visibility: hidden;
+}
+.tv-coach__line {
+  display: block; width: 1.5px; height: clamp(40px, 6.4vw, 60px);
+  background: linear-gradient(rgba(244,244,242,.9) 0 42%, var(--ink) 58%);
+}
+.tv-coach__pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 14px; border-radius: 999px; white-space: nowrap;
+  background: var(--ink); color: var(--paper);
+  box-shadow: 0 12px 24px -12px rgba(17,17,17,.6);
+}
+.tv-coach__key {
+  display: inline-grid; place-items: center; width: 20px; height: 20px;
+  border: 1px solid rgba(244,244,242,.55); border-radius: 5px; font-weight: 500;
+}
+.tv-coach .touch { display: none; }
+@media (hover: none) { .tv-coach .fine { display: none; } .tv-coach .touch { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .tv-key.is-coached::before { animation: none !important; opacity: .8; } }
 .tv__grille {
   justify-self: end; width: 26%; height: clamp(18px, 3vw, 28px);
   background: repeating-linear-gradient(90deg, #0d0d0c 0 3px, transparent 3px 7px);
@@ -630,7 +669,8 @@ ul, ol { padding: 0; list-style: none; }
   background: linear-gradient(var(--g2), #b9b9b5);
   box-shadow: 0 24px 40px -20px rgba(17,17,17,.45);
 }
-.tv-hint { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; color: var(--muted); z-index: 3; }
+.tv-hint { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; color: var(--muted); z-index: 3; transition: opacity .4s var(--ease); }
+.is-coaching .tv-hint { opacity: 0; }
 .tv-hint .touch { display: none; }
 @media (hover: none) { .tv-hint .fine { display: none; } .tv-hint .touch { display: inline; } }
 

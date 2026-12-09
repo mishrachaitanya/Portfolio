@@ -405,6 +405,45 @@
 
     var on = false, busy = false, playing = !reduced, hoverPaused = false, idx = 0, prog = null, osdTimer = null;
 
+    /* First-visit tutorial: hold on CH 01 and point at the next key until the visitor presses it
+       (or 12s pass, then the loop starts but the hint stays until a press). Remembered per browser. */
+    var COACH_KEY = 'cm-tv-coached';
+    var coach = $('[data-tv-coach]', scene);
+    var coachDone = (function () { try { return localStorage.getItem(COACH_KEY) === '1'; } catch (e) { return false; } })();
+    var coachShown = false, waiting = false, waitTimer = null;
+    function stateText() { return waiting ? '› Press next' : (playing ? '▶ Auto' : '❚❚ Paused'); }
+    function placeCoach() { if (coach) coach.style.left = (btnNext.offsetLeft + btnNext.offsetWidth / 2) + 'px'; }
+    function showCoach() {
+      if (coachDone || coachShown || !coach) return;
+      coachShown = true; waiting = true;
+      placeCoach();
+      btnNext.classList.add('is-coached');
+      scene.classList.add('is-coaching');
+      stateEl.textContent = stateText();
+      live.textContent = 'Channel ' + (idx + 1) + ': ' + works[idx].title + '. Use the next channel button to see the other projects.';
+      gsap.set(coach, { visibility: 'visible' });
+      gsap.fromTo(coach, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: reduced ? 0 : 0.6, ease: EASE, delay: reduced ? 0 : 0.3 });
+      gsap.fromTo($('.tv-coach__line', coach), { scaleY: 0 }, { scaleY: 1, transformOrigin: '50% 0%', duration: reduced ? 0 : 0.6, ease: EASE, delay: reduced ? 0 : 0.3 });
+      clearTimeout(waitTimer);
+      waitTimer = setTimeout(function () { waiting = false; stateEl.textContent = stateText(); startProgress(); }, 12000);
+    }
+    function hideCoach() {
+      clearTimeout(waitTimer);
+      waiting = false;
+      if (!coachShown) return;
+      coachShown = false;
+      btnNext.classList.remove('is-coached');
+      scene.classList.remove('is-coaching');
+      gsap.to(coach, { opacity: 0, y: -6, duration: reduced ? 0 : 0.3, ease: EASE, onComplete: function () { gsap.set(coach, { visibility: 'hidden' }); } });
+    }
+    function completeCoach() {
+      if (coachDone) return;
+      coachDone = true;
+      try { localStorage.setItem(COACH_KEY, '1'); } catch (e) { /* storage blocked */ }
+      hideCoach();
+    }
+    window.addEventListener('resize', placeCoach);
+
     function setOSD() {
       var w = works[idx];
       chEl.textContent = 'CH ' + String(idx + 1).padStart(2, '0');
@@ -412,7 +451,7 @@
       metaEl.textContent = w.meta;
       visit.setAttribute('href', w.href);
       visit.setAttribute('aria-label', 'Read the notes for ' + w.title);
-      stateEl.textContent = playing ? '▶ Auto' : '❚❚ Paused';
+      stateEl.textContent = stateText();
       gsap.killTweensOf(osd);
       gsap.to(osd, { opacity: 1, duration: 0.3, ease: EASE });
       clearTimeout(osdTimer);
@@ -423,7 +462,7 @@
     function startProgress() {
       if (prog) prog.kill();
       gsap.set(progress, { scaleX: 0 });
-      if (!on) return;
+      if (!on || waiting) return;
       prog = gsap.to(progress, { scaleX: 1, duration: SLIDE_TIME, ease: 'none', onComplete: function () { change(1); } });
       if (!playing || hoverPaused) prog.pause();
     }
@@ -472,10 +511,10 @@
       showSlide(idx);
       if (reduced) {
         gsap.set(picture, { opacity: 1 }); gsap.set(osd, { opacity: 1 });
-        busy = false; setOSD(); announce(); startProgress(); return;
+        busy = false; setOSD(); announce(); showCoach(); startProgress(); return;
       }
       var screenH = picture.parentNode.getBoundingClientRect().height || 300;
-      var tl = gsap.timeline({ onComplete: function () { busy = false; startProgress(); } });
+      var tl = gsap.timeline({ onComplete: function () { busy = false; showCoach(); startProgress(); } });
       tl.set(beam, { opacity: 1, scaleX: 0, scaleY: 1 })
         .set(picture, { opacity: 0, scaleY: 1, scaleX: 1, filter: 'brightness(2.5) contrast(1.4)' })
         .to(beam, { scaleX: 1, duration: 0.35, ease: EASE })
@@ -489,6 +528,7 @@
     function powerOff() {
       if (!on) return;
       on = false; busy = true;
+      hideCoach();
       if (prog) prog.kill();
       gsap.set(progress, { scaleX: 0 });
       btnPower.setAttribute('aria-pressed', 'false');
@@ -507,18 +547,19 @@
     function setPlaying(v) {
       playing = v;
       btnPlay.setAttribute('aria-pressed', String(v));
-      stateEl.textContent = v ? '▶ Auto' : '❚❚ Paused';
+      stateEl.textContent = stateText();
       if (prog) { (v && !hoverPaused) ? prog.resume() : prog.pause(); }
       if (on) setOSD();
     }
 
-    btnPrev.addEventListener('click', function () { change(-1); });
-    btnNext.addEventListener('click', function () { change(1); });
+    // A visitor's own channel change completes the tutorial and starts the loop
+    btnPrev.addEventListener('click', function () { if (on) completeCoach(); change(-1); });
+    btnNext.addEventListener('click', function () { if (on) completeCoach(); change(1); });
     btnPlay.addEventListener('click', function () { if (!on) { powerOn(); return; } setPlaying(!playing); });
     btnPower.addEventListener('click', function () { on ? powerOff() : powerOn(); });
     tv.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); change(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); change(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); if (on) completeCoach(); change(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); if (on) completeCoach(); change(-1); }
     });
     if (finePointer) {
       tv.addEventListener('pointerenter', function () { hoverPaused = true; if (prog) prog.pause(); });

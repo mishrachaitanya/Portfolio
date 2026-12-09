@@ -382,8 +382,10 @@
                   <div class="tv__osd" data-tv-osd aria-hidden="true">
                     <span class="tv__ch mono" data-tv-ch>CH 01</span>
                     <span class="tv__state mono" data-tv-state>▶ Auto</span>
-                    <span class="tv__title" data-tv-title></span>
-                    <span class="tv__meta mono" data-tv-meta></span>
+                    <span class="tv__caption">
+                      <span class="tv__title" data-tv-title></span>
+                      <span class="tv__meta mono" data-tv-meta></span>
+                    </span>
                   </div>
                   <a class="tv__visit mono" data-tv-visit href="#ch-indictts">Read notes ↓</a>
                   <div class="tv__progress" aria-hidden="true"><i data-tv-progress></i></div>
@@ -397,6 +399,11 @@
                   <button class="tv-key" type="button" data-tv-play aria-label="Play or pause the channel loop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 6l10 6-10 6z"/></svg></button>
                   <button class="tv-key" type="button" data-tv-next aria-label="Next channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
                   <button class="tv-key tv-key--power" type="button" data-tv-power aria-label="Turn TV on or off" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.5 7.5a6.5 6.5 0 1 0 9 0"/></svg></button>
+                  <!-- First-visit tutorial: points at the next-channel key -->
+                  <div class="tv-coach" data-tv-coach aria-hidden="true">
+                    <i class="tv-coach__line"></i>
+                    <span class="tv-coach__pill mono"><span class="fine">Press</span><span class="touch">Tap</span> <b class="tv-coach__key">›</b> for the next channel</span>
+                  </div>
                 </div>
                 <span class="tv__grille" aria-hidden="true"></span>
               </div>
