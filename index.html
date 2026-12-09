@@ -1,260 +1,812 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!--FONT-AWESOME-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!--MAIN CSS-->
-    <link rel="stylesheet" href="styles.css">
-    <title>Chaitanya Mishra-Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaitanya Mishra | Software Engineer, AI/ML &amp; Product Builder</title>
+  <meta name="description" content="Software engineer and AI/ML practitioner building intelligent products, scalable applications and data-driven systems.">
+  <link rel="canonical" href="https://mishrachaitanya.github.io/Portfolio/">
+  <meta name="theme-color" content="#F4F4F2">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chaitanya Mishra | Software Engineer, AI/ML &amp; Product Builder">
+  <meta property="og:description" content="Software engineer and AI/ML practitioner building intelligent products, scalable applications and data-driven systems.">
+  <meta property="og:url" content="https://mishrachaitanya.github.io/Portfolio/">
+  <meta property="og:image" content="https://mishrachaitanya.github.io/Portfolio/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: display / body / mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Space+Grotesk:wght@500..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/cursor.css">
+
+  <script>(function(d){d.className='js intro-pending';setTimeout(function(){d.classList.remove('intro-pending')},2500)})(document.documentElement);</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chaitanya Mishra",
+    "url": "https://mishrachaitanya.github.io/Portfolio/",
+    "jobTitle": "Software Engineer",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" },
+    "knowsAbout": ["Software engineering", "Machine learning", "Generative AI", "Data engineering", "Product development"],
+    "sameAs": ["https://github.com/mishrachaitanya", "https://x.com/chaitanyamishra"]
+  }
+  </script>
 </head>
 <body>
-    <!--header design-->
-    <header class="header">
-        <a href="#" class="logo">Portfolio</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-        <i class="fa-solid fa-bars" id="menu-icon"></i>
+  <!-- Fixed, untransformed decorative layers (texture + grain) -->
+  <div class="weave" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+  <!-- ============================ NAV ============================ -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="nav__logo" href="#main" aria-label="Chaitanya Mishra, back to top">Chaitanya Mishra<span aria-hidden="true">+</span></a>
 
-    <!--Home Section design-->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h3>Hi, Myself </h3>
-                <h1>Chaitanya Mishra</h1>
-                <h3>And I'm a <span class="multiple-text">Data Scientist</span></h3>
-                <p>I’m passionate about leveraging technology to create innovative solutions.
-                   Explore my projects and services,<br> and let’s connect to bring your ideas to life!</p>
-                <div class="social-media">
-                    <a href="https://github.com/mishrachaitanya/"><i class="fa-brands fa-github"></i></a>    
-                    <a href="#"><i class="fa-brands fa-linkedin"></i></a> 
-                    <a href="https://www.facebook.com/chaitanyamishra97"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://x.com/chaitanyamishra"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.instagram.com/chaitanyamishra_97/"><i class="fa-brands fa-instagram"></i></a>
-                  
-                </div>
-                <a href="files\Resume_ChaitanyaMishra_.pdf" class="btn" download="Resume_ChaitanyaMishra.pdf">Download CV</a>
-                
+      <nav class="nav__pills" aria-label="Primary">
+        <a class="pill" href="#work">Work</a>
+        <a class="pill" href="#research">Research</a>
+        <a class="pill" href="#expertise">Expertise</a>
+        <a class="pill" href="#ventures">Ventures</a>
+        <a class="pill" href="#about">About</a>
+        <a class="pill" href="#contact">Contact</a>
+      </nav>
 
-        </div>
-        <div class="home-img">
-            <img src="img/profilepic1.jpg" alt="If you dont see me here I must be away or if not please inform!">
-        </div>
-    </section>
-
-<!--About Section Design-->
-<section class="about" id="about">
-    <div class="about-img">
-        <img src="img/aboutme.jpg" alt="">
+      <div class="nav__right">
+        <button class="pill pill--sound" type="button" id="sound-toggle" aria-pressed="false" aria-label="Sound">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sound-label">Sound off</span>
+        </button>
+        <a class="circle-btn nav__social" href="https://github.com/mishrachaitanya" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <button class="pill pill--menu" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel">
+          <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+          <span>Menu</span>
+        </button>
+      </div>
     </div>
 
-    <div class="about-content">
-        <h2 class="heading">ABOUT <span>Me</span></h2>
-
-        <p>
-            I am Chaitanya Mishra, a passionate web developer and data scientist with a strong foundation in programming and machine learning. My academic journey includes completing various courses in programming, data science, and software engineering, where I have developed a keen interest in harnessing technology to solve real-world problems.
-        </p>
-
-        <p id="extraText" class="collapsed">
-            I hold a BSc degree and have successfully completed courses such as Database Management Systems, Business Analytics, and Machine Learning Techniques, achieving notable grades along the way. My current focus is on expanding my expertise in deep learning and computer systems design.
-            
-            In addition to my formal education, I have earned certifications in Django, Azure Fundamentals, SQL, and Tableau, among others. I am particularly proud of receiving a certificate of appreciation for my performance in a machine learning project where I secured 2nd place out of 998 participants on Kaggle.
-            
-            As I continue to explore the intersection of data science and web development, I am eager to take on new challenges that allow me to apply my skills in real-world scenarios. My goal is to contribute to innovative projects that leverage data-driven insights to drive success.
-
-            Feel free to connect with me if you’re looking for collaboration in web development or data science!
-        </p>
-
-        <a href="#" id="toggleButton" class="btn">Read More</a>
+    <div class="menu-panel" id="menu-panel" hidden>
+      <nav aria-label="Mobile">
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#ventures">Ventures</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="menu-panel__foot mono">
+        <a href="files/Resume_ChaitanyaMishra_.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        <a href="https://github.com/mishrachaitanya" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
     </div>
-</section>
+  </header>
 
+  <main id="main">
 
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <p class="hero__eyebrow mono" data-hero-fade>( Portfolio · 2026 )</p>
 
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line hero__line--1">
+            <span class="mask"><span class="mask__in">Chaitanya</span></span>
+          </span>
+          <span class="hero__line hero__line--2">
+            <span class="wave-pill" aria-hidden="true">
+              <canvas class="wave-pill__canvas"></canvas>
+            </span>
+            <span class="mask"><span class="mask__in">Mishra</span></span>
+          </span>
+        </h1>
 
-<!--Services Section Design-->
-    <section class="services" id="services">  
-        <h2 class="heading">My <span>Services</span></h2>
-
-        <div class="services-container">
-            <div class="services-box">
-                <i class="fa-solid fa-chart-line"></i>
-                <h3>Data Science</h3>
-                <p>Unlock insights from your data! I leverage advanced statistical techniques and machine learning algorithms
-                     to analyze complex datasets and provide actionable solutions. Data preprocessing, exploratory data analysis, model development,
-                     and deployment, ensuring that your business decisions are data-driven and efficient.</p>
-                <a href="#" class="'btn">Read More</a>
-        
-            </div>
-
-            <div class="services-box">
-                <i class="fa-solid fa-code"></i>
-                <h3>Full Stack - Web Development</h3>
-                <p>Transforming ideas into fully functional applications!
-                     I specialize in building scalable web applications from front-end design to back-end integration.
-                      Using technologies like Vue.JS, Node.js, ExpressJS, Redis and Celery, I create seamless user experiences and robust 
-                      server-side functionality,
-                     ensuring the project stands out in a competitive digital landscape.</p>
-                <a href="#" class="'btn">Read More</a>
-            
-            </div>
-            
-
-            <div class="services-box">
-                <!-- <i class="fa-solid fa-code"></i> -->
-                <img src="img/ai.png" alt="">
-                <h3>Deep Learning Solutions</h3>
-                <p>Harness the power of deep learning to tackle complex problems!
-                     Design and implement neural network architectures tailored to your specific needs.
-                     Image recognition, natural language processing, or predictive analytics, I utilize state-of-the-art frameworks like TensorFlow and PyTorch to build, train,
-                     and deploy models that deliver high accuracy and performance.
-                     <a href="#" class="'btn">Read More</a>
-                
-            </div>
+        <div class="hero__left" data-hero-fade>
+          <p class="mono hero__role">Software engineer<br>AI/ML practitioner<br>Product builder</p>
+          <a class="circle-btn circle-btn--lg hero__scroll" href="#statement" aria-label="Scroll to the next section">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
         </div>
+
+        <div class="hero__right">
+          <p class="hero__lede" data-hero-fade>I build intelligent software products, scalable applications and data-driven systems, from research and architecture to engineering, deployment and product execution.</p>
+          <ul class="hero__skills mono" aria-label="Areas of work">
+            <li data-hero-fade>Full-stack engineering</li>
+            <li data-hero-fade>Applied ML research</li>
+            <li data-hero-fade>Generative AI systems</li>
+            <li data-hero-fade>Data &amp; quant systems</li>
+            <li data-hero-fade>Product building</li>
+          </ul>
+          <div class="hero__ctas" data-hero-fade>
+            <a class="pill pill--solid" href="#work">Explore my work <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="pill" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
     </section>
 
-<!-- Portfolio Section Design-->
-    <section class="portfolio" id="portfolio">
-        <h2 class="heading">Latest <span>Projects</span></h2>
+    <!-- ============================ STATEMENT POSTER ============================ -->
+    <section class="poster" id="statement" aria-labelledby="poster-title">
+      <div class="container poster__inner">
+        <p class="mono poster__label">( How I work )</p>
+        <h2 class="visually-hidden" id="poster-title">How I work</h2>
+        <blockquote class="poster__quote" data-poster>
+          <p class="poster__line"><span class="pw">Build</span><span class="pw">thoughtfully.<sup class="mk">(01)</sup></span></p>
+          <p class="poster__line"><span class="pw">Validate<sup class="mk">(02)</sup></span><span class="pw">rigorously.<sup class="mk">(03)</sup></span></p>
+          <p class="poster__line"><span class="pw">Ship</span><span class="pw">things<sup class="mk">(04)</sup></span><span class="pw">people</span></p>
+          <p class="poster__line"><span class="pw">actually</span><span class="pw">use.<sup class="mk">(05)</sup></span></p>
+        </blockquote>
 
-        <div class="portfolio-container">
-            <div class="portfolio-box">
-                <img src="img/recipe.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Recipe Review  Classification Problem</h4>
-                    <p>This project focuses on predicting food ratings using machine learning models. 
-                        The dataset includes recipe names, reviews, and other relevant features.</p>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="img/deepfake.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>IndicTTS Deepfake Challenge</h4>
-                    <p>Developed a deep learning model to detect AI-generated speech across 16 Indian languages. Evaluated using ROC-AUC on a private leaderboard—focused on real-world TTS deepfake detection and speech authentication. 🔊</p>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="img/e2e_ML.jpg" alt="">
-                <div class="portfolio-layer">
-                    <h4>Student Performance Indicator</h4>
-                    <p>From scratch to deployement using AWS. Preprocessing/Training Pipeline.</p>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/bloglite.jpg" alt="">
-                <div class="portfolio-layer">
-                    <h4>Web App Development</h4>
-                    <p>Developed a multi-user blog application using <b>Flask</b> for API, <b>Vue.js</b> for UI, and <b>SQLite</b> for database.
-                         Key features include. Integrated <b>Redis</b> and <b>Celery</b> for caching and batch jobs, 
-                        ensuring optimal performance with background job handling and export functionality.
-                        <a href="https://github.com/mishrachaitanya/Vue-Flask-Project--Modern-App-Development--II" target="_blank">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                    <img src="img/sentiment.png" alt="">
-                    <div class="portfolio-layer">
-                        <h4>Multi-Lingual Sentiment Analysis</h4>
-                        <p>Fine-tuned LLaMA 3.1-8B-Instruct to master 13 Indian languages. Built a robust sentiment classifier using LoRA fine-tuning techniques—evaluated by F1 Score on Kaggle with strict constraints. 🚀</p>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </div>
-            </div>
-
-            <div class="portfolio-box">
-                    <img src="img/bdm.jpg" alt="">
-                    <div class="portfolio-layer">
-                        <h4>Business Data Management</h4>
-                        <p>I engaged with businesses to identify challenges,
-                             collect primary data, clean and analyze it, and provide actionable insights. 
-                             The focus is on understanding the multifaceted factors impacting business performance, profitability, and customer satisfaction. </p>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/lowlight.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Low-Light Image Enhancement</h4>
-                    <p>Built deep learning models for denoising and 4x super-resolution of low-light images. Enhanced clarity and resolution of noisy, dim images—combining visual quality restoration with advanced image upscaling. 🌌</p>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                    <img src="img/mosquito.png" alt="">
-                    <div class="portfolio-layer">
-                        <h4>Mosquito Object Detection</h4>
-                        <p>Built an object detection model for identifying mosquito species in low-light images. Leveraged deep learning to support community-based disease surveillance—automating detection of vectors like Zika and Dengue carriers. 🦟📷</p>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </div>
-            </div>
-
-            <div class="portfolio-box">
-                    <img src="img/lowlight.png" alt="">
-                    <div class="portfolio-layer">
-                        <h4>Depth Estimation – Low-Light Challenge</h4>
-                        <p>Predicted depth maps from degraded RGB images affected by low-light and noise. Developed deep learning models to enhance perception in challenging environments—advancing real-world depth estimation. 🧠📸</p>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </div>
-            </div>
-        
-
-
+        <div class="poster__foot">
+          <ol class="poster__notes" aria-label="Working principles">
+            <li><span class="mono">(01)</span> Understand the problem before choosing the technology.</li>
+            <li><span class="mono">(02)</span> Prefer measurable evidence over impressive-sounding claims.</li>
+            <li><span class="mono">(03)</span> Treat research as hypotheses, experiments and evaluation.</li>
+            <li><span class="mono">(04)</span> Design for maintainability, not just the first demo.</li>
+            <li><span class="mono">(05)</span> Build with users, constraints and long-term ownership in mind.</li>
+          </ol>
+          <p class="poster__mark">Chaitanya Mishra+</p>
         </div>
+      </div>
     </section>
 
-<!--Contact Section Design-->
+    <!-- ============================ SELECTED WORK ============================ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="container section-head">
+        <p class="mono section-head__label">( Selected work )</p>
+        <h2 class="display section-head__title" id="work-title" data-split>From idea<br>to system.</h2>
+        <p class="section-head__aside" data-reveal>Four products and platforms where I worked across architecture, data and delivery. Each one started as a problem statement, not a framework.</p>
+      </div>
 
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me</span></h2>
-        <form  action="https://formspree.io/f/mgvwjdgg"  method="POST">
-            <div class="input-box">
-                <input type="text" name="Name" placeholder="Full Name"  >
-                <input type="email" name="email" placeholder="Email Address" required>
+      <div class="work__counter mono" aria-hidden="true">
+        <span class="work__counter-num"><span class="work__counter-track"><i>01</i><i>02</i><i>03</i><i>04</i></span></span> / 04
+      </div>
+
+      <div class="stack">
+        <!-- 01 ERP -->
+        <article class="stack-card" id="work-erp" aria-labelledby="erp-title">
+          <div class="container stack-card__grid">
+            <div class="stack-card__text">
+              <p class="mono stack-card__idx"><span>01</span><i class="rule"></i>Enterprise software</p>
+              <h3 class="stack-card__title" id="erp-title">Enterprise management platform</h3>
+              <p class="mono stack-card__for">ERP · CRM · Quality workflows</p>
+              <p class="stack-card__lede">A modular business platform bringing operations, customers, projects and quality processes into one coherent system with role-based access.</p>
+              <p class="mono stack-card__sub">What I worked on</p>
+              <ul class="dash-list">
+                <li>Modular-monolith architecture split into apps and shared packages</li>
+                <li>A broad relational schema with access policies and predefined roles</li>
+                <li>AI-agent tools with controlled, auditable application interactions</li>
+              </ul>
+              <p class="mono stack-card__sub">Stack</p>
+              <p class="stack-card__stack">Next.js · React · Expo · TypeScript · Drizzle ORM · PostgreSQL</p>
             </div>
-            <div class="input-box">
-                <input type="number" name="Mobile" placeholder="Mobile Number">
-                <input type="text" name="Subject" placeholder="Email Subject" required >
+            <figure class="stack-card__fig">
+              <div class="diagram">
+                <svg viewBox="0 0 400 500" role="img" aria-labelledby="fig1">
+                  <title id="fig1">Module map: web and mobile apps share packages for UI, data, auth and agents, backed by PostgreSQL and an automated test suite.</title>
+                  <g class="dg">
+                    <rect x="30" y="40" width="160" height="64" rx="8"/><text x="110" y="70">Web app</text><text class="s" x="110" y="88">Next.js</text>
+                    <rect x="210" y="40" width="160" height="64" rx="8"/><text x="290" y="70">Mobile app</text><text class="s" x="290" y="88">Expo</text>
+                    <path class="ln" d="M110 104v50M290 104v50"/>
+                    <rect class="hi" x="30" y="154" width="340" height="150" rx="8"/>
+                    <text class="s l" x="46" y="176">SHARED PACKAGES</text>
+                    <rect x="46" y="190" width="146" height="44" rx="6"/><text x="119" y="217">ui</text>
+                    <rect x="208" y="190" width="146" height="44" rx="6"/><text x="281" y="217">db · schema</text>
+                    <rect x="46" y="244" width="146" height="44" rx="6"/><text x="119" y="271">auth · roles</text>
+                    <rect x="208" y="244" width="146" height="44" rx="6"/><text x="281" y="271">agent tools</text>
+                    <path class="ln" d="M200 304v50"/>
+                    <rect x="90" y="354" width="220" height="64" rx="32"/><text x="200" y="384">PostgreSQL</text><text class="s" x="200" y="402">Drizzle ORM</text>
+                    <path class="ln dash" d="M370 229h16v220H200v-31"/>
+                    <text class="s l" x="30" y="466">AUTOMATED TESTS + STAGED READINESS CHECKS</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="mono">Fig. 01 / Module map</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 02 Samvedya -->
+        <article class="stack-card" id="work-samvedya" aria-labelledby="sam-title">
+          <div class="container stack-card__grid">
+            <div class="stack-card__text">
+              <p class="mono stack-card__idx"><span>02</span><i class="rule"></i>Applied AI product</p>
+              <h3 class="stack-card__title" id="sam-title">Samvedya</h3>
+              <p class="mono stack-card__for">Document intelligence · Web + mobile</p>
+              <p class="stack-card__lede">A document intelligence application that helps people upload documents, extract and organise what matters, and get summaries and insights back.</p>
+              <p class="mono stack-card__sub">What I worked on</p>
+              <ul class="dash-list">
+                <li>Product direction around a full upload-to-insight workflow, not a model demo</li>
+                <li>Backend services splitting structured records from document context</li>
+                <li>Processing, summarisation and insight-generation pipelines</li>
+              </ul>
+              <p class="mono stack-card__sub">Stack</p>
+              <p class="stack-card__stack">React · React Native · FastAPI · PostgreSQL · MongoDB · LLM integration</p>
             </div>
-            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message" name="Content" ></textarea>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
+            <figure class="stack-card__fig">
+              <div class="diagram">
+                <svg viewBox="0 0 400 500" role="img" aria-labelledby="fig2">
+                  <title id="fig2">Workflow: documents are uploaded from web or mobile, processed by a FastAPI service through extract, chunk and summarise stages, stored in PostgreSQL and MongoDB, and returned as insights.</title>
+                  <g class="dg">
+                    <g class="doc"><path d="M40 40h70l20 20v80H40z"/><path class="ln" d="M110 40v20h20M54 80h56M54 96h62M54 112h48"/></g>
+                    <g class="doc"><path d="M60 56h70l20 20v80H60z" class="paperfill"/><path class="ln" d="M130 56v20h20M74 96h56M74 112h62M74 128h40"/></g>
+                    <path class="ln arrow" d="M165 110h55"/>
+                    <rect x="225" y="70" width="145" height="80" rx="8"/><text x="297" y="105">FastAPI</text><text class="s" x="297" y="124">ingest service</text>
+                    <path class="ln" d="M297 150v34"/>
+                    <rect class="hi" x="30" y="184" width="340" height="96" rx="8"/>
+                    <text class="s l" x="46" y="206">PIPELINE</text>
+                    <rect x="46" y="220" width="96" height="44" rx="22"/><text x="94" y="247">extract</text>
+                    <rect x="152" y="220" width="96" height="44" rx="22"/><text x="200" y="247">chunk</text>
+                    <rect x="258" y="220" width="96" height="44" rx="22"/><text x="306" y="247">summarise</text>
+                    <path class="ln" d="M120 280v40M280 280v40"/>
+                    <rect x="40" y="320" width="150" height="64" rx="32"/><text x="115" y="350">PostgreSQL</text><text class="s" x="115" y="368">structured</text>
+                    <rect x="210" y="320" width="150" height="64" rx="32"/><text x="285" y="350">MongoDB</text><text class="s" x="285" y="368">documents</text>
+                    <path class="ln" d="M115 384v30h170v-30M200 414v24"/>
+                    <rect class="ink" x="110" y="438" width="180" height="40" rx="20"/><text class="inv" x="200" y="463">insights</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="mono">Fig. 02 / Upload to insight</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 03 Options -->
+        <article class="stack-card" id="work-options" aria-labelledby="opt-title">
+          <div class="container stack-card__grid">
+            <div class="stack-card__text">
+              <p class="mono stack-card__idx"><span>03</span><i class="rule"></i>Quant research infrastructure</p>
+              <h3 class="stack-card__title" id="opt-title">Options backtesting platform</h3>
+              <p class="mono stack-card__for">Market data · Strategy evaluation · Paper trading</p>
+              <p class="stack-card__lede">An engineering and research platform for historical market data, intraday strategy evaluation and options structures, built for repeatable, leak-free tests.</p>
+              <p class="mono stack-card__sub">What I worked on</p>
+              <ul class="dash-list">
+                <li>Columnar data workflows over millions of historical OHLCV and options records</li>
+                <li>Payoff calculations and backtests with intraday-only assumptions</li>
+                <li>Recovery drills, test coverage and performance checks per milestone</li>
+              </ul>
+              <p class="mono stack-card__sub">Stack</p>
+              <p class="stack-card__stack">Python · DuckDB · Parquet · pandas · SQLite</p>
+            </div>
+            <figure class="stack-card__fig">
+              <div class="diagram">
+                <svg viewBox="0 0 400 500" role="img" aria-labelledby="fig3">
+                  <title id="fig3">An iron condor payoff diagram: profit is capped between the short strikes and losses are capped beyond the long strikes. Below it, the data flow from Parquet files through DuckDB to the strategy engine.</title>
+                  <g class="dg">
+                    <text class="s l" x="30" y="40">PAYOFF AT EXPIRY</text>
+                    <path class="axis" d="M30 170h340M200 60v220"/>
+                    <path class="grid" d="M30 110h340M30 230h340"/>
+                    <path class="pay" d="M30 250L90 250L150 110L250 110L310 250L370 250"/>
+                    <circle cx="150" cy="110" r="4"/><circle cx="250" cy="110" r="4"/><circle cx="90" cy="250" r="4"/><circle cx="310" cy="250" r="4"/>
+                    <text class="s" x="200" y="100">max profit</text>
+                    <text class="s" x="335" y="268">max loss</text>
+                    <text class="s" x="384" y="174" text-anchor="end">S</text>
+                    <rect x="30" y="320" width="100" height="56" rx="8"/><text x="80" y="345">Parquet</text><text class="s" x="80" y="362">OHLCV</text>
+                    <path class="ln arrow" d="M130 348h20"/>
+                    <rect x="150" y="320" width="100" height="56" rx="8"/><text x="200" y="352">DuckDB</text>
+                    <path class="ln arrow" d="M250 348h20"/>
+                    <rect class="ink" x="270" y="320" width="100" height="56" rx="8"/><text class="inv" x="320" y="345">strategy</text><text class="inv s" x="320" y="362">engine</text>
+                    <text class="s l" x="30" y="420">BACKTEST REPORTS · PAPER TRADING</text>
+                    <path class="ln dash" d="M30 440h340"/>
+                    <text class="s l" x="30" y="468">BENCHMARKS ARE TEST-ENVIRONMENT RESULTS,</text>
+                    <text class="s l" x="30" y="484">NOT TRADING RETURNS.</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="mono">Fig. 03 / Payoff + data flow</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 04 Nankam -->
+        <article class="stack-card" id="work-nankam" aria-labelledby="nan-title">
+          <div class="container stack-card__grid">
+            <div class="stack-card__text">
+              <p class="mono stack-card__idx"><span>04</span><i class="rule"></i>Business SaaS</p>
+              <h3 class="stack-card__title" id="nan-title">Nankam</h3>
+              <p class="mono stack-card__for">Invoicing · Ledger management</p>
+              <p class="stack-card__lede">An invoicing and ledger product that makes billing and financial record-keeping simpler for small businesses, built around the routine tasks they repeat every week.</p>
+              <p class="mono stack-card__sub">What it focuses on</p>
+              <ul class="dash-list">
+                <li>Customer management, invoice creation and ledger review in one flow</li>
+                <li>A data model that keeps every business record traceable</li>
+                <li>Usability and steady iteration over feature count</li>
+              </ul>
+              <p class="mono stack-card__sub">Shape</p>
+              <p class="stack-card__stack">Web application · Relational data model · SaaS packaging</p>
+            </div>
+            <figure class="stack-card__fig">
+              <div class="diagram">
+                <svg viewBox="0 0 400 500" role="img" aria-labelledby="fig4">
+                  <title id="fig4">An invoice sheet linked to a customer record and a ledger with running entries.</title>
+                  <g class="dg">
+                    <rect class="paperfill" x="40" y="40" width="210" height="280" rx="6"/>
+                    <text class="b l" x="62" y="80">INVOICE</text><text class="s l" x="62" y="98">No. 0042</text>
+                    <path class="ln" d="M62 122h166"/>
+                    <text class="s l" x="62" y="146">ITEM</text><text class="s" x="228" y="146" text-anchor="end">AMOUNT</text>
+                    <path class="grid" d="M62 160h166M62 190h166M62 220h166M62 250h166"/>
+                    <rect class="bar" x="62" y="168" width="90" height="10" rx="2"/><rect class="bar" x="190" y="168" width="38" height="10" rx="2"/>
+                    <rect class="bar" x="62" y="198" width="70" height="10" rx="2"/><rect class="bar" x="196" y="198" width="32" height="10" rx="2"/>
+                    <rect class="bar" x="62" y="228" width="104" height="10" rx="2"/><rect class="bar" x="186" y="228" width="42" height="10" rx="2"/>
+                    <text class="b" x="228" y="292" text-anchor="end">TOTAL</text>
+                    <rect x="270" y="70" width="100" height="70" rx="35"/><text x="320" y="102">customer</text><text class="s" x="320" y="120">record</text>
+                    <path class="ln arrow" d="M270 105h-14"/>
+                    <path class="ln" d="M145 320v40"/>
+                    <rect class="hi" x="40" y="360" width="330" height="116" rx="8"/>
+                    <text class="s l" x="56" y="384">LEDGER</text>
+                    <path class="grid" d="M56 400h298M56 426h298M56 452h298"/>
+                    <text class="s l" x="56" y="418">invoice issued</text><text class="s" x="354" y="418" text-anchor="end">+ debit</text>
+                    <text class="s l" x="56" y="444">payment received</text><text class="s" x="354" y="444" text-anchor="end">− credit</text>
+                    <text class="s l" x="56" y="470">balance</text><text class="b" x="354" y="470" text-anchor="end">running</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="mono">Fig. 04 / Invoice to ledger</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
     </section>
 
-<!--Footer Section Design-->
-    <footer class="footer">
-        <div class="s">
-            <p> Copyright &copy; 2025 by @mishrachaitanya | All Right Reserved.</p>
+    <!-- ============================ RESEARCH TV ============================ -->
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="container section-head">
+        <p class="mono section-head__label">( Research &amp; experiments )</p>
+        <h2 class="display section-head__title" id="research-title" data-split>Research,<br>on air.</h2>
+        <p class="section-head__aside" data-reveal>Six channels of applied research and experiments across speech, language and vision. Each is labelled for what it is, with its question, method and limits written down below.</p>
+      </div>
+
+      <div class="tv-scene" data-tv-scene>
+        <div class="tv-stage">
+          <svg class="tv-burst" viewBox="0 0 200 200" aria-hidden="true"><polygon points=""/></svg>
+          <div class="tv-marquee" aria-hidden="true">
+            <div class="tv-marquee__row"><span>Research on air ✦ Research on air ✦ Research on air ✦ Research on air ✦ </span><span>Research on air ✦ Research on air ✦ Research on air ✦ Research on air ✦ </span></div>
+            <div class="tv-marquee__row tv-marquee__row--rev"><span>Question ✦ Method ✦ Evaluation ✦ Limits ✦ Question ✦ Method ✦ Evaluation ✦ Limits ✦ </span><span>Question ✦ Method ✦ Evaluation ✦ Limits ✦ Question ✦ Method ✦ Evaluation ✦ Limits ✦ </span></div>
+          </div>
+
+          <div class="tv" data-tv tabindex="0" aria-label="Research TV. Use the left and right arrow keys to change channel." data-sound="tv">
+            <div class="tv__ears" aria-hidden="true"><i></i><i></i><b></b></div>
+            <div class="tv__body">
+              <div class="tv__screen-wrap">
+                <div class="tv__screen" data-tv-screen>
+                  <div class="tv__picture" data-tv-picture></div>
+                  <canvas class="tv__noise" data-tv-noise width="160" height="120" aria-hidden="true"></canvas>
+                  <div class="tv__scan" aria-hidden="true"></div>
+                  <div class="tv__beam" data-tv-beam aria-hidden="true"></div>
+                  <div class="tv__osd" data-tv-osd aria-hidden="true">
+                    <span class="tv__ch mono" data-tv-ch>CH 01</span>
+                    <span class="tv__state mono" data-tv-state>▶ Auto</span>
+                    <span class="tv__title" data-tv-title></span>
+                    <span class="tv__meta mono" data-tv-meta></span>
+                  </div>
+                  <a class="tv__visit mono" data-tv-visit href="#ch-indictts">Read notes ↓</a>
+                  <div class="tv__progress" aria-hidden="true"><i data-tv-progress></i></div>
+                  <div class="tv__glass" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="tv__panel">
+                <span class="tv__badge" aria-hidden="true">CM–16</span>
+                <div class="tv__controls" role="group" aria-label="TV controls">
+                  <button class="tv-key" type="button" data-tv-prev aria-label="Previous channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <button class="tv-key" type="button" data-tv-play aria-label="Play or pause the channel loop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 6l10 6-10 6z"/></svg></button>
+                  <button class="tv-key" type="button" data-tv-next aria-label="Next channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  <button class="tv-key tv-key--power" type="button" data-tv-power aria-label="Turn TV on or off" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.5 7.5a6.5 6.5 0 1 0 9 0"/></svg></button>
+                </div>
+                <span class="tv__grille" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="tv__legs" aria-hidden="true"><i></i><i></i></div>
+          </div>
+          <div class="tv-cabinet" aria-hidden="true"></div>
+        </div>
+        <p class="tv-hint mono" aria-hidden="true"><span class="fine">Scroll to switch on · Arrows to change channel</span><span class="touch">Tap the keys to change channel</span></p>
+        <p class="visually-hidden" aria-live="polite" data-tv-live></p>
+      </div>
+
+      <!-- Accessible list of all channels with case notes -->
+      <div class="container channels">
+        <p class="mono channels__label">( All channels )</p>
+        <ol class="channel-list">
+          <li class="channel" id="ch-indictts">
+            <details>
+              <summary>
+                <span class="mono channel__no">CH 01</span>
+                <span class="channel__name">IndicTTS: speech deepfake detection</span>
+                <span class="mono channel__kind">Competition project · Audio ML</span>
+                <span class="channel__plus" aria-hidden="true"></span>
+              </summary>
+              <dl class="channel__notes">
+                <div><dt class="mono">Question</dt><dd>Can a model tell genuine speech from AI-generated speech across 16 Indian languages, where language, recording conditions, speakers and synthesis methods all vary?</dd></div>
+                <div><dt class="mono">Method</dt><dd>Audio preprocessing into features and a deep-learning classifier, with validation designed to test robustness across languages rather than within one.</dd></div>
+                <div><dt class="mono">Evaluation</dt><dd>ROC-AUC on a private competition leaderboard.</dd></div>
+                <div><dt class="mono">Limits</dt><dd>Unseen synthesis systems and domain shift between recording setups remain the hardest generalisation cases.</dd></div>
+                <div><dt class="mono">Stack</dt><dd>Python · PyTorch · audio processing</dd></div>
+              </dl>
+            </details>
+          </li>
+          <li class="channel" id="ch-sentiment">
+            <details>
+              <summary>
+                <span class="mono channel__no">CH 02</span>
+                <span class="channel__name">Multilingual sentiment across 13 Indian languages</span>
+                <span class="mono channel__kind">Applied NLP · LLM fine-tuning</span>
+                <span class="channel__plus" aria-hidden="true"></span>
+              </summary>
+              <dl class="channel__notes">
+                <div><dt class="mono">Question</dt><dd>How far can parameter-efficient fine-tuning adapt a general instruction model to sentiment classification in 13 Indian languages under tight compute limits?</dd></div>
+                <div><dt class="mono">Method</dt><dd>Fine-tuned Llama 3.1 8B Instruct with LoRA adapters, with instruction formatting, tokenisation and sequence-length choices tuned for the task.</dd></div>
+                <div><dt class="mono">Evaluation</dt><dd>F1 score on a Kaggle leaderboard with strict submission constraints.</dd></div>
+                <div><dt class="mono">Limits</dt><dd>Code-mixing, transliteration and ambiguous sentiment are where the errors cluster; aggregate scores can hide weaker languages.</dd></div>
+                <div><dt class="mono">Stack</dt><dd>Hugging Face Transformers · PEFT / LoRA · PyTorch</dd></div>
+              </dl>
+            </details>
+          </li>
+          <li class="channel" id="ch-lowlight">
+            <details>
+              <summary>
+                <span class="mono channel__no">CH 03</span>
+                <span class="channel__name">Low-light image enhancement</span>
+                <span class="mono channel__kind">Computer vision · Image restoration</span>
+                <span class="channel__plus" aria-hidden="true"></span>
+              </summary>
+              <dl class="channel__notes">
+                <div><dt class="mono">Question</dt><dd>How do we recover detail from images taken in low light, where noise, lost detail and low resolution arrive together?</dd></div>
+                <div><dt class="mono">Method</dt><dd>Deep-learning models for denoising combined with 4× super-resolution (4× is the upscaling factor, not a quality claim).</dd></div>
+                <div><dt class="mono">Evaluation</dt><dd>Side-by-side comparisons under consistent display conditions, alongside reconstruction metrics on held-out images.</dd></div>
+                <div><dt class="mono">Limits</dt><dd>A trade-off between perceptual sharpness, noise suppression and hallucinated detail; extreme darkness and motion blur still fail.</dd></div>
+                <div><dt class="mono">Stack</dt><dd>PyTorch · image processing</dd></div>
+              </dl>
+            </details>
+          </li>
+          <li class="channel" id="ch-depth">
+            <details>
+              <summary>
+                <span class="mono channel__no">CH 04</span>
+                <span class="channel__name">Depth estimation in low light</span>
+                <span class="mono channel__kind">Computer vision · Monocular depth</span>
+                <span class="channel__plus" aria-hidden="true"></span>
+              </summary>
+              <dl class="channel__notes">
+                <div><dt class="mono">Question</dt><dd>How does image degradation from low illumination and noise affect the depth cues a model relies on?</dd></div>
+                <div><dt class="mono">Method</dt><dd>Predicting depth maps from degraded RGB images with deep-learning models adapted for noisy, dim input.</dd></div>
+                <div><dt class="mono">Evaluation</dt><dd>Comparison of predictions against ground-truth depth, with qualitative review of input, target and prediction panels.</dd></div>
+                <div><dt class="mono">Limits</dt><dd>Reflective, textureless and distant regions; synthetic darkening does not fully match real low-light capture.</dd></div>
+                <div><dt class="mono">Stack</dt><dd>PyTorch · computer vision</dd></div>
+              </dl>
+            </details>
+          </li>
+          <li class="channel" id="ch-mosquito">
+            <details>
+              <summary>
+                <span class="mono channel__no">CH 05</span>
+                <span class="channel__name">Mosquito object detection</span>
+                <span class="mono channel__kind">Applied CV · Public-interest research</span>
+                <span class="channel__plus" aria-hidden="true"></span>
+              </summary>
+              <dl class="channel__notes">
+                <div><dt class="mono">Question</dt><dd>Can an object detector find mosquitoes in images, including low-light ones, well enough to support community vector surveillance?</dd></div>
+                <div><dt class="mono">Method</dt><dd>An object-detection model trained on annotated images across varied lighting conditions.</dd></div>
+                <div><dt class="mono">Evaluation</dt><dd>Detection quality with attention to small objects, false positives and missed detections in dim scenes.</dd></div>
+                <div><dt class="mono">Limits</dt><dd>A screening and research aid only: image detection alone does not confirm species, vector status or disease transmission.</dd></div>
+                <div><dt class="mono">Stack</dt><dd>Object detection · PyTorch · image annotation</dd></div>
+              </dl>
+            </details>
+          </li>
+          <li class="channel" id="ch-rag">
+            <details>
+              <summary>
+                <span class="mono channel__no">CH 06</span>
+                <span class="channel__name">Offline LLMs and retrieval over spreadsheets</span>
+                <span class="mono channel__kind">Exploration · LLM systems</span>
+                <span class="channel__plus" aria-hidden="true"></span>
+              </summary>
+              <dl class="channel__notes">
+                <div><dt class="mono">Question</dt><dd>What does it take to run useful language models offline, on constrained hardware, and ground their answers in structured spreadsheet data?</dd></div>
+                <div><dt class="mono">Method</dt><dd>Parsing and normalising XLSX data into retrievable records, embedding and indexing them, then answering with a locally hosted, quantised model.</dd></div>
+                <div><dt class="mono">Evaluation</dt><dd>Checks for retrieval relevance and answer faithfulness, alongside latency and memory measurements.</dd></div>
+                <div><dt class="mono">Limits</dt><dd>A prototype: model size, quantisation and context window trade quality against hardware limits.</dd></div>
+                <div><dt class="mono">Stack</dt><dd>Local LLMs · quantisation · embeddings · vector retrieval · Python</dd></div>
+              </dl>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ EXPERTISE ============================ -->
+    <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+      <div class="container section-head">
+        <p class="mono section-head__label">( Expertise )</p>
+        <h2 class="display section-head__title" id="expertise-title" data-split>Six things<br>I do well.</h2>
+        <p class="section-head__aside" data-reveal>What I can do and the problems I can take on. Open any area to see the work inside it.</p>
+      </div>
+      <div class="container">
+        <ul class="areas">
+          <li class="area">
+            <details>
+              <summary><span class="area__name">Full-stack software engineering</span><span class="area__line">End-to-end applications, from responsive interfaces to robust APIs and data layers.</span><span class="channel__plus" aria-hidden="true"></span></summary>
+              <ul class="dash-list area__list">
+                <li>Frontend architecture with React, Next.js and Vue</li><li>Backend services with FastAPI, Django, Flask and Node.js</li><li>API design, authentication and role-based access control</li><li>Relational and document data modelling, migrations and query tuning</li><li>Multi-user and multi-tenant patterns, background jobs and caching</li>
+              </ul>
+            </details>
+          </li>
+          <li class="area">
+            <details>
+              <summary><span class="area__name">Artificial intelligence &amp; machine learning</span><span class="area__line">Statistical and deep learning for classification, prediction and perception.</span><span class="channel__plus" aria-hidden="true"></span></summary>
+              <ul class="dash-list area__list">
+                <li>Data preparation, exploratory analysis and feature engineering</li><li>Model selection, validation and error analysis</li><li>Deep-learning workflows in PyTorch</li><li>Computer vision, NLP and audio ML</li><li>Model serving and deployment considerations</li>
+              </ul>
+            </details>
+          </li>
+          <li class="area">
+            <details>
+              <summary><span class="area__name">Generative AI &amp; intelligent systems</span><span class="area__line">Language and speech models as parts of useful workflows.</span><span class="channel__plus" aria-hidden="true"></span></summary>
+              <ul class="dash-list area__list">
+                <li>LLM application design and model integration</li><li>Retrieval-augmented generation, embeddings and chunking</li><li>LoRA and parameter-efficient fine-tuning</li><li>Agents, tool use and structured workflows</li><li>Evaluation, latency, cost, privacy and reliability</li>
+              </ul>
+            </details>
+          </li>
+          <li class="area">
+            <details>
+              <summary><span class="area__name">Cloud, DevOps &amp; infrastructure</span><span class="area__line">Deploying and running applications with care for reliability, security and cost.</span><span class="channel__plus" aria-hidden="true"></span></summary>
+              <ul class="dash-list area__list">
+                <li>Docker-based development and deployment</li><li>AWS and VPS hosting workflows</li><li>Cloudflare Pages, Workers, D1, R2 and DNS</li><li>CI/CD, environment configuration and releases</li><li>Redis, Celery, monitoring, backups and recovery planning</li>
+              </ul>
+            </details>
+          </li>
+          <li class="area">
+            <details>
+              <summary><span class="area__name">Data engineering &amp; quantitative systems</span><span class="area__line">Pipelines and analytical systems for structured and financial data.</span><span class="channel__plus" aria-hidden="true"></span></summary>
+              <ul class="dash-list area__list">
+                <li>Ingestion, cleaning, transformation and validation</li><li>pandas, NumPy, SQL, DuckDB and Parquet workflows</li><li>Time-series and OHLCV processing</li><li>Backtesting infrastructure and options payoff modelling</li><li>Reproducibility, provenance and performance measurement</li>
+              </ul>
+            </details>
+          </li>
+          <li class="area">
+            <details>
+              <summary><span class="area__name">Product engineering &amp; entrepreneurship</span><span class="area__line">Connecting technical execution with discovery, delivery and operations.</span><span class="channel__plus" aria-hidden="true"></span></summary>
+              <ul class="dash-list area__list">
+                <li>Problem discovery and feasibility assessment</li><li>MVP scoping, architecture and delivery planning</li><li>SaaS development and workflow automation</li><li>Onboarding, product quality and user experience</li><li>Post-launch maintenance and iteration</li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ EVIDENCE ============================ -->
+    <section class="evidence" aria-labelledby="evidence-title">
+      <div class="container">
+        <div class="evidence__head">
+          <p class="mono section-head__label">( Engineering evidence )</p>
+          <h2 class="evidence__title" id="evidence-title">Numbers, with their conditions attached.</h2>
+        </div>
+        <dl class="metrics">
+          <div class="metric" data-reveal><dt class="mono">NSE options records</dt><dd><span class="metric__n" data-count="4.45" data-decimals="2">4.45</span><span class="metric__u">M+</span></dd><dd class="metric__ctx">Dataset volume processed in the options backtesting platform.</dd></div>
+          <div class="metric" data-reveal><dt class="mono">Passing tests</dt><dd><span class="metric__n" data-count="450">450</span></dd><dd class="metric__ctx">Final-readiness suite at an options platform milestone.</dd></div>
+          <div class="metric" data-reveal><dt class="mono">Tables restored</dt><dd><span class="metric__n" data-count="54">54</span></dd><dd class="metric__ctx">Disaster-recovery exercise across multiple SQLite databases.</dd></div>
+          <div class="metric" data-reveal><dt class="mono">Kaggle placement</dt><dd><span class="metric__n">2nd</span><span class="metric__u">/998</span></dd><dd class="metric__ctx">Machine learning competition, recognised with a certificate of appreciation.</dd></div>
+        </dl>
+        <p class="mono evidence__note">Figures are reported project results from named milestones and test environments, not production SLAs or trading returns.</p>
+      </div>
+    </section>
+
+    <!-- ============================ VENTURES ============================ -->
+    <section class="ventures" id="ventures" aria-labelledby="ventures-title">
+      <div class="container section-head">
+        <p class="mono section-head__label">( Ventures &amp; initiatives )</p>
+        <h2 class="display section-head__title" id="ventures-title" data-split>Things I’m<br>building.</h2>
+        <p class="section-head__aside" data-reveal>Alongside engineering and research, I build products and explore new ventures, across business software, education technology and AI. My involvement ranges from architecture and implementation to product direction.</p>
+      </div>
+      <div class="container">
+        <ul class="venture-list">
+          <li class="venture" data-reveal>
+            <span class="venture__name">Horanadu Corporation</span>
+            <span class="venture__what">A technology company developing and operating software products.</span>
+            <span class="mono venture__kind">Technology venture</span>
+          </li>
+          <li class="venture" data-reveal>
+            <span class="venture__name">Hatch &amp; Ship</span>
+            <span class="venture__what">An idea-to-product studio: discovery-first product development, selective build-for-equity work and technical partnerships.</span>
+            <span class="mono venture__kind">Product studio</span>
+          </li>
+          <li class="venture" data-reveal>
+            <span class="venture__name">Maikal Edutech</span>
+            <span class="venture__what">School ERP covering admissions, student administration, HR, communication, examinations and homework.</span>
+            <span class="mono venture__kind">Education technology</span>
+          </li>
+          <li class="venture" data-reveal>
+            <span class="venture__name">Nankam</span>
+            <span class="venture__what">Invoicing and ledger management for businesses that want billing to be the easy part.</span>
+            <span class="mono venture__kind">Business SaaS</span>
+          </li>
+          <li class="venture" data-reveal>
+            <span class="venture__name">Bimbient</span>
+            <span class="venture__what">An AI voice initiative exploring voice cloning and speech generation, with consent and disclosure built in.</span>
+            <span class="mono venture__kind">Voice AI</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT ============================ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__head">
+          <p class="mono section-head__label">( About )</p>
+          <h2 class="display about__title" id="about-title" data-split>Research-minded<br>engineering.</h2>
+        </div>
+        <div class="about__body">
+          <p class="about__lead" data-reveal>I’m Chaitanya Mishra, a software engineer and AI/ML practitioner with a product-building mindset.</p>
+          <p data-reveal>My background is in Data Science and Programming at IIT Madras, which shaped my interest in how data, algorithms and software systems fit together. Since then my work has spread across full-stack engineering, machine learning, generative AI, data engineering and cloud infrastructure.</p>
+          <p data-reveal>I like the whole lifecycle of a technical product: understanding the problem, exploring approaches, designing the architecture, building it, deploying it and improving it through testing and feedback. I also like knowing why a method works, how to evaluate it and where it fails, before it becomes something people depend on.</p>
         </div>
 
-        <div class="footer-iconTop">
-            <a href="#home"><i class="fa-solid fa-angle-up"></i></a>
+        <div class="about__facts">
+          <div class="fact" data-reveal>
+            <h3 class="mono fact__label">Education</h3>
+            <ul class="fact__list">
+              <li><strong>Indian Institute of Technology Madras</strong><span>BS, Programming and Data Science · 2025 · Dean’s List</span></li>
+              <li><strong>University of the Fraser Valley</strong><span>Diploma in General Studies (Computer Information Systems) · 2019</span></li>
+            </ul>
+          </div>
+          <div class="fact" data-reveal>
+            <h3 class="mono fact__label">Experience</h3>
+            <ul class="fact__list">
+              <li><strong>Teaching Assistant, IIT Madras</strong><span>System Commands (GNU/Linux) · Jan–Apr 2025 · Lab sessions on shell scripting, text tools, Git and networking</span></li>
+              <li><strong>Intern, DevTown</strong><span>Data Science Industrial Training (3 months) · Java Spring Boot project (1 month)</span></li>
+              <li><strong>Secretary, Social Work Wing</strong><span>Led student outreach distributing food and essentials</span></li>
+            </ul>
+          </div>
+          <div class="fact" data-reveal>
+            <h3 class="mono fact__label">Recognition</h3>
+            <ul class="fact__list">
+              <li><strong>2nd of 998 on Kaggle</strong><span>Certificate of appreciation, machine learning competition</span></li>
+              <li><strong>Certifications</strong><span>Meta Front-End Developer · Azure AI Fundamentals · Introduction to Neural Networks and PyTorch</span></li>
+            </ul>
+          </div>
         </div>
-    </footer>
+      </div>
 
+      <!-- Technology -->
+      <div class="container stack-table" id="stack">
+        <div class="stack-table__head">
+          <p class="mono section-head__label">( Technology )</p>
+          <h3 class="stack-table__title" data-split>The stack.</h3>
+        </div>
+        <dl class="rows">
+          <div class="row" data-reveal><dt>Languages</dt><dd>Python, JavaScript, TypeScript, Java, SQL</dd></div>
+          <div class="row" data-reveal><dt>Frontend &amp; mobile</dt><dd>React, Next.js, Vue.js, Tailwind CSS, React Native, Expo</dd></div>
+          <div class="row" data-reveal><dt>Backend</dt><dd>FastAPI, Django, Flask, Node.js, Spring Boot</dd></div>
+          <div class="row" data-reveal><dt>Data &amp; storage</dt><dd>PostgreSQL, MongoDB, Redis, SQLite, DuckDB, Parquet</dd></div>
+          <div class="row" data-reveal><dt>Machine learning</dt><dd>PyTorch, scikit-learn, Hugging Face Transformers, OpenCV, pandas, NumPy</dd></div>
+          <div class="row" data-reveal><dt>Generative AI</dt><dd>LLMs, LoRA / PEFT, RAG, embeddings, agents, evaluation</dd></div>
+          <div class="row" data-reveal><dt>Cloud &amp; DevOps</dt><dd>AWS, Docker, Cloudflare Pages, Workers, D1, R2, Celery, CI/CD</dd></div>
+        </dl>
+      </div>
+    </section>
 
-<!--Scroll Reveal JS-->
-    <script src="https://unpkg.com/scrollreveal"></script>
+    <!-- ============================ CONTACT / DESK ============================ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="desk-hint mono" aria-hidden="true"><i></i><span class="fine">Hover the objects</span><span class="touch">Tap the objects</span><i></i></p>
+        <h2 class="display contact__title" id="contact-title" data-split>Let’s build<br>something meaningful.</h2>
 
-<!--TypedJS-->
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+        <div class="desk" data-desk>
+          <svg class="desk__art" viewBox="0 0 1200 520" aria-hidden="true">
+            <!-- lamp -->
+            <g class="desk__lamp" transform="translate(-136 0)">
+              <path class="ln" d="M190 0v120"/>
+              <path class="fill-ink" d="M150 160q40-48 80 0z"/>
+              <path class="lampglow" d="M140 166h100l60 200H80z"/>
+            </g>
+            <!-- desk -->
+            <path class="fill-wood" d="M60 410h1080v22H60z"/>
+            <path class="ln" d="M100 432v88M1100 432v88M60 410h1080"/>
+            <!-- plant -->
+            <g class="desk__plant">
+              <path class="fill-ink" d="M1040 410l-10-60h60l-10 60z"/>
+              <path class="leaf" d="M1060 350c-40-40-60-90-40-120 20 30 40 70 40 120z"/>
+              <path class="leaf" d="M1060 350c20-60 60-80 90-80-10 40-40 70-90 80z"/>
+              <path class="leaf" d="M1060 350c-10-60 0-110 30-140 10 50 0 100-30 140z"/>
+            </g>
+          </svg>
 
-<!--MAIN js-->
-    <script src="JS\main.js"></script>
+          <!-- Hotspot objects (real links) -->
+          <a class="desk__obj desk__obj--monitor" href="#work" aria-label="See my work" data-tip="See my work ↗">
+            <svg viewBox="0 0 300 260" aria-hidden="true">
+              <rect class="fill-shell" x="20" y="10" width="260" height="200" rx="22"/>
+              <rect class="fill-ink" x="48" y="34" width="204" height="150" rx="26"/>
+              <path class="scr-line" d="M74 86h96M74 106h140M74 126h70"/>
+              <rect class="blink" x="150" y="118" width="10" height="16"/>
+              <path class="fill-shell" d="M90 210h120l20 40H70z"/>
+              <circle class="fill-ink" cx="250" cy="196" r="5"/>
+            </svg>
+          </a>
+          <a class="desk__obj desk__obj--phone" href="#contact-form" aria-label="Let’s talk, go to the contact form" data-tip="Let’s talk ↗" data-sound="phone">
+            <svg viewBox="0 0 260 180" aria-hidden="true">
+              <path class="fill-ink handset" d="M30 40q100-50 200 0l-6 26q-18 6-40-4l-4-18q-50-14-100 0l-4 18q-22 10-40 4z"/>
+              <path class="fill-shell" d="M50 80h160l24 90H26z"/>
+              <circle class="fill-paper" cx="130" cy="126" r="34"/>
+              <g class="dial">
+                <circle class="fill-ink" cx="130" cy="104" r="5"/><circle class="fill-ink" cx="150" cy="111" r="5"/><circle class="fill-ink" cx="157" cy="128" r="5"/><circle class="fill-ink" cx="150" cy="145" r="5"/><circle class="fill-ink" cx="110" cy="111" r="5"/><circle class="fill-ink" cx="103" cy="128" r="5"/><circle class="fill-ink" cx="110" cy="145" r="5"/>
+              </g>
+              <circle class="fill-ink" cx="130" cy="126" r="9"/>
+            </svg>
+          </a>
+          <a class="desk__obj desk__obj--paper" href="files/Resume_ChaitanyaMishra_.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)" data-tip="View résumé ↗" data-sound="paper">
+            <svg viewBox="0 0 220 150" aria-hidden="true">
+              <path class="fill-paper sheet2" d="M40 40l140-18 18 100-140 18z"/>
+              <path class="fill-paper" d="M24 30h150v104H24z"/>
+              <path class="scr-line ink" d="M42 52h70M42 70h112M42 84h100M42 98h112M42 112h60"/>
+            </svg>
+          </a>
+          <span class="desk__tip mono" data-desk-tip aria-hidden="true"></span>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__intro">
+            <p class="contact__lede" data-reveal>I’m open to conversations about software engineering, applied AI/ML, research collaborations and product development. If you’re working on a hard problem or an idea that could become a useful product, I’d be glad to hear about it.</p>
+            <ul class="contact__links">
+              <li><a class="pill" href="https://github.com/mishrachaitanya" target="_blank" rel="noopener noreferrer">GitHub <span class="arr" aria-hidden="true">↗</span></a></li>
+              <li><a class="pill" href="https://x.com/chaitanyamishra" target="_blank" rel="noopener noreferrer">X / Twitter <span class="arr" aria-hidden="true">↗</span></a></li>
+              <li><a class="pill" href="files/Resume_ChaitanyaMishra_.pdf" target="_blank" rel="noopener">Résumé PDF <span class="arr" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+
+          <form class="form" id="contact-form" action="https://formspree.io/f/mgvwjdgg" method="POST" novalidate>
+            <div class="field">
+              <label for="f-name" class="mono">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email" class="mono">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field field--full">
+              <label for="f-msg" class="mono">What are you working on?</label>
+              <textarea id="f-msg" name="message" rows="5" required></textarea>
+            </div>
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form__foot">
+              <button class="pill pill--solid" type="submit">Send message <span class="arr" aria-hidden="true">↗</span></button>
+              <p class="form__status mono" role="status" aria-live="polite"></p>
+            </div>
+            <p class="form__privacy">Your message goes only to my inbox through Formspree. I don’t add anyone to lists.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__big" aria-hidden="true">Chaitanya Mishra+</p>
+      <div class="footer__row mono">
+        <span>© <span data-year>2026</span> Chaitanya Mishra</span>
+        <a href="#main">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Motion libraries (pinned versions) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
+  <script src="assets/js/sound.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/cursor.js" defer></script>
 </body>
 </html>
