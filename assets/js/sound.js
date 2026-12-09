@@ -136,12 +136,13 @@
   function setEnabled(v, fromClick) {
     enabled = v;
     writePref(v);
-    var btn = document.getElementById('sound-toggle');
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(v));
-      var label = btn.querySelector('.sound-label');
+    toggles().forEach(function (b) {
+      b.setAttribute('aria-pressed', String(v));
+      var label = b.querySelector('.sound-label');
       if (label) label.textContent = v ? 'Sound on' : 'Sound off';
-    }
+      var text = b.querySelector('[data-sound-text]');
+      if (text) text.textContent = v ? 'Sound on' : 'Turn sound on';
+    });
     if (!v) { stopAll(); return; }
     if (fromClick) {
       ensureContext().then(function () {
@@ -153,14 +154,25 @@
     }
   }
 
+  function toggles() { return Array.prototype.slice.call(document.querySelectorAll('#sound-toggle, [data-sound-toggle]')); }
+
   function bind() {
-    var btn = document.getElementById('sound-toggle');
-    if (btn) {
-      // Preference is remembered, but audio still needs a click this visit (autoplay rules).
-      var pref = readPref();
-      btn.setAttribute('aria-pressed', 'false');
-      if (pref) btn.dataset.remembered = 'on';
-      btn.addEventListener('click', function () { setEnabled(!enabled, true); });
+    toggles().forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { setEnabled(!enabled, true); });
+    });
+
+    // Browsers only allow audio after a click or key press. If the visitor turned sound on
+    // during an earlier visit, switch it back on at their first click or key press this visit.
+    if (readPref()) {
+      var resume = function (e) {
+        document.removeEventListener('click', resume, true);
+        document.removeEventListener('keydown', resume, true);
+        if (e.target.closest && e.target.closest('#sound-toggle, [data-sound-toggle]')) return; // the toggle handles itself
+        if (!enabled) setEnabled(true, true);
+      };
+      document.addEventListener('click', resume, true);
+      document.addEventListener('keydown', resume, true);
     }
 
     // Hover sounds (fine pointers only), delegated
@@ -189,7 +201,9 @@
     tvOn: tvOn,
     tvOff: tvOff,
     ring: function () { if (enabled) { stopPhone(); ringCycle(); } },
-    get enabled() { return enabled; }
+    get enabled() { return enabled; },
+    // For debugging: whether audio is running and how many sound files have loaded
+    get state() { return { context: ctx ? ctx.state : 'none', loaded: Object.keys(buffers).length + '/' + Object.keys(FILES).length }; }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);

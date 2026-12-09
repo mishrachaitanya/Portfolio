@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Space+Grotesk:wght@500..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/cursor.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <link rel="stylesheet" href="assets/css/cursor.css?v=4">
 
   <script>(function(d){d.className='js intro-pending';setTimeout(function(){d.classList.remove('intro-pending')},2500)})(document.documentElement);</script>
 
@@ -64,7 +64,7 @@
 
       <div class="nav__right">
         <button class="pill pill--sound" type="button" id="sound-toggle" aria-pressed="false" aria-label="Sound">
-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h3.5L11.5 6v12L7 14.5H3.5z"/><path class="spk__on" d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/><path class="spk__off" d="M15.5 10l4 4M19.5 10l-4 4"/></svg>
           <span class="sound-label">Sound off</span>
         </button>
         <a class="circle-btn nav__social" href="https://github.com/mishrachaitanya" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -111,10 +111,10 @@
         </h1>
 
         <div class="hero__side">
-          <p class="hero__lede" data-hero-fade>Software engineer and AI/ML practitioner. I take problems from the first technical question through architecture, engineering and deployment to something people use.</p>
+          <p class="hero__lede" data-hero-fade>Software engineer and applied ML researcher. I study how models hold up on messy, real-world input (noisy audio, low light, low-resource languages) and build the systems that put them to use.</p>
           <div class="hero__ctas" data-hero-fade>
-            <a class="pill pill--solid" href="#work">Explore my work <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="pill" href="#contact">Get in touch</a>
+            <a class="pill pill--solid" href="#research">Read my research <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="pill" href="#work">See selected work</a>
           </div>
         </div>
 
@@ -125,7 +125,7 @@
         <dl class="hero__meta">
           <div data-hero-fade><dt class="mono">Name</dt><dd>Chaitanya Mishra</dd></div>
           <div data-hero-fade><dt class="mono">Education</dt><dd>IIT Madras, BS Programming &amp; Data Science</dd></div>
-          <div data-hero-fade><dt class="mono">Focus</dt><dd>Full-stack engineering, applied ML, generative AI</dd></div>
+          <div data-hero-fade><dt class="mono">Research focus</dt><dd>Robust ML for speech, multilingual language and low-light vision</dd></div>
           <div data-hero-fade><dt class="mono">Building</dt><dd>Products in business software, edtech and voice AI</dd></div>
         </dl>
       </div>
@@ -359,7 +359,28 @@
       <div class="container section-head">
         <p class="mono section-head__label">( Research &amp; experiments )</p>
         <h2 class="display section-head__title" id="research-title" data-split>Research,<br>on air.</h2>
-        <p class="section-head__aside" data-reveal>Six channels of applied research and experiments across speech, language and vision. Each is labelled for what it is, with its question, method and limits written down below.</p>
+        <p class="section-head__aside" data-reveal>Six projects across speech, language and vision, connected by one question: how do models behave when real-world input stops looking like the training data? Each one lists its question, method, evaluation and limits.</p>
+      </div>
+
+      <div class="container agenda" aria-labelledby="agenda-title">
+        <h3 class="mono agenda__label" id="agenda-title">( Research interests )</h3>
+        <ol class="agenda__list">
+          <li class="agenda__item" data-reveal>
+            <h4 class="agenda__name">Robustness under real-world shift</h4>
+            <p>Whether a model still works when conditions move away from its training data: unseen speakers and languages, dim light, small and partly hidden objects.</p>
+            <p class="agenda__links mono"><a href="#ch-indictts">CH 01</a> <a href="#ch-lowlight">CH 03</a> <a href="#ch-depth">CH 04</a> <a href="#ch-mosquito">CH 05</a></p>
+          </li>
+          <li class="agenda__item" data-reveal>
+            <h4 class="agenda__name">Low-resource and multilingual language</h4>
+            <p>Adapting speech and language models to Indian languages, where labelled data is thin, scripts vary and code-mixing is common.</p>
+            <p class="agenda__links mono"><a href="#ch-indictts">CH 01</a> <a href="#ch-sentiment">CH 02</a></p>
+          </li>
+          <li class="agenda__item" data-reveal>
+            <h4 class="agenda__name">Efficient, grounded models</h4>
+            <p>Getting useful behaviour from small compute budgets: parameter-efficient fine-tuning, quantised local models, and answers grounded in retrieved data.</p>
+            <p class="agenda__links mono"><a href="#ch-sentiment">CH 02</a> <a href="#ch-rag">CH 06</a></p>
+          </li>
+        </ol>
       </div>
 
       <div class="tv-scene" data-tv-scene>
@@ -412,7 +433,10 @@
           </div>
           <div class="tv-cabinet" aria-hidden="true"></div>
         </div>
-        <p class="tv-hint mono" aria-hidden="true"><span class="fine">Scroll to switch on · Arrows to change channel</span><span class="touch">Tap the keys to change channel</span></p>
+        <div class="tv-hint mono">
+          <span aria-hidden="true"><span class="fine">Scroll to switch on · Arrows to change channel</span><span class="touch">Tap the keys to change channel</span></span>
+          <button class="sound-chip" type="button" data-sound-toggle aria-pressed="false"><svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h3.5L11.5 6v12L7 14.5H3.5z"/><path class="spk__on" d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/><path class="spk__off" d="M15.5 10l4 4M19.5 10l-4 4"/></svg><span data-sound-text>Turn sound on</span></button>
+        </div>
         <p class="visually-hidden" aria-live="polite" data-tv-live></p>
       </div>
 
@@ -702,7 +726,10 @@
     <!-- ============================ CONTACT / DESK ============================ -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <p class="desk-hint mono" aria-hidden="true"><i></i><span class="fine">Hover the objects</span><span class="touch">Tap the objects</span><i></i></p>
+        <div class="desk-hint mono">
+          <i aria-hidden="true"></i><span aria-hidden="true"><span class="fine">Hover the objects</span><span class="touch">Tap the objects</span></span>
+          <button class="sound-chip" type="button" data-sound-toggle aria-pressed="false"><svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h3.5L11.5 6v12L7 14.5H3.5z"/><path class="spk__on" d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/><path class="spk__off" d="M15.5 10l4 4M19.5 10l-4 4"/></svg><span data-sound-text>Turn sound on</span></button><i aria-hidden="true"></i>
+        </div>
         <h2 class="display contact__title" id="contact-title" data-split>Let’s build<br>something meaningful.</h2>
 
         <div class="desk" data-desk>
@@ -807,8 +834,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 
-  <script src="assets/js/sound.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/cursor.js" defer></script>
+  <script src="assets/js/sound.js?v=4" defer></script>
+  <script src="assets/js/site.js?v=4" defer></script>
+  <script src="assets/js/cursor.js?v=4" defer></script>
 </body>
 </html>

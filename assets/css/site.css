@@ -171,12 +171,24 @@ ul, ol { padding: 0; list-style: none; }
 .nav__social { width: 40px; height: 40px; }
 
 .pill--sound { min-height: 40px; padding: 0 14px; gap: 10px; }
-.sound-bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
-.sound-bars i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; transition: height .3s var(--ease); }
-.pill--sound[aria-pressed="true"] .sound-bars i { animation: bars 1s var(--ease) infinite alternate; }
-.pill--sound[aria-pressed="true"] .sound-bars i:nth-child(2) { animation-delay: -.4s; }
-.pill--sound[aria-pressed="true"] .sound-bars i:nth-child(3) { animation-delay: -.7s; }
-@keyframes bars { from { height: 3px; } to { height: 12px; } }
+/* Speaker icon: a cross when off, sound waves when on */
+.spk { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+[aria-pressed="true"] > .spk .spk__off, [aria-pressed="false"] > .spk .spk__on { display: none; }
+[aria-pressed="true"] > .spk .spk__on { animation: spk-waves 1.4s var(--ease) infinite alternate; }
+@keyframes spk-waves { from { opacity: .35; } to { opacity: 1; } }
+.pill--sound[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* In-context sound switches next to the TV and the desk */
+.sound-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 34px; padding: 0 14px 0 11px; border-radius: 999px;
+  border: 1px solid var(--g2); background: rgba(255,255,255,.55); color: var(--ink);
+  font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.sound-chip:hover { border-color: var(--ink); }
+.sound-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { [aria-pressed="true"] > .spk .spk__on { animation: none; } }
 
 .pill--menu { display: none; min-height: 40px; padding: 0 16px; gap: 10px; }
 .menu-lines { display: grid; gap: 4px; width: 14px; }
@@ -260,7 +272,7 @@ ul, ol { padding: 0; list-style: none; }
   grid-column: 7 / -1; grid-row: 3;
   display: grid; gap: 24px; align-content: end;
 }
-.hero__lede { max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; }
+.hero__lede { text-wrap: pretty; max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .hero__meta {
@@ -451,6 +463,34 @@ ul, ol { padding: 0; list-style: none; }
    RESEARCH — the CRT TV
    ========================================================================== */
 .research { position: relative; }
+
+/* Research interests: three themes that tie the channels together */
+.agenda {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+  padding-bottom: clamp(56px, 7vw, 112px);
+}
+.agenda__label { margin: 0; grid-column: 1 / 4; color: var(--muted); font-weight: 400; padding-top: 20px; }
+.agenda__list {
+  grid-column: 4 / -1; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter);
+}
+.agenda__item { border-top: 1px solid var(--ink); padding-top: 18px; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 12px; align-content: start; }
+.agenda__name { margin: 0; font: 600 clamp(19px, 1.6vw, 23px)/1.15 var(--font-display); letter-spacing: -0.015em; }
+.agenda__item p { color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 34ch; }
+.agenda__links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.agenda__links a {
+  padding: 4px 9px; border: 1px solid var(--g2); border-radius: 999px; color: var(--ink);
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.agenda__links a:hover, .agenda__links a:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 1080px) {
+  .agenda__label { grid-column: 1 / -1; padding-top: 0; margin-bottom: 20px; }
+  .agenda__list { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .agenda__list { grid-template-columns: 1fr; row-gap: 28px; }
+  .agenda__item { grid-row: auto; grid-template-rows: none; }
+}
 .tv-scene {
   position: relative;
   height: 100svh; min-height: 640px;
@@ -669,8 +709,8 @@ ul, ol { padding: 0; list-style: none; }
   background: linear-gradient(var(--g2), #b9b9b5);
   box-shadow: 0 24px 40px -20px rgba(17,17,17,.45);
 }
-.tv-hint { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; color: var(--muted); z-index: 3; transition: opacity .4s var(--ease); }
-.is-coaching .tv-hint { opacity: 0; }
+.tv-hint { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; color: var(--muted); z-index: 3; transition: opacity .4s var(--ease); }
+.is-coaching .tv-hint { opacity: 0; pointer-events: none; }
 .tv-hint .touch { display: none; }
 @media (hover: none) { .tv-hint .fine { display: none; } .tv-hint .touch { display: inline; } }
 
@@ -833,7 +873,7 @@ details[open] > summary .channel__plus::after { transform: rotate(0deg); }
 .contact { padding-top: var(--section-y); padding-bottom: clamp(64px, 8vw, 120px); }
 .desk-hint {
   display: flex; align-items: center; gap: 16px; justify-content: center;
-  color: var(--muted); max-width: 520px; margin: 0 auto 28px;
+  color: var(--muted); max-width: 640px; margin: 0 auto 28px;
 }
 .desk-hint i { flex: 1; height: 1px; background: rgba(17,17,17,.25); }
 .desk-hint .touch { display: none; }
